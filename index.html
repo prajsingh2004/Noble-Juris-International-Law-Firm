@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Noble Juris International Law Firm</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0e1b2e;
+  --teal:#1a7f6e;
+  --teal-light:#22a38e;
+  --teal-pale:#e8f5f3;
+  --white:#ffffff;
+  --off-white:#f7f7f8;
+  --gray-light:#f0f0f2;
+  --gray:#888;
+  --dark:#1c1c1e;
+  --text:#1a1a2e;
+  --gutter:clamp(20px,5vw,80px);
+  --max-w:1280px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;font-size:16px}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter)}
+img{display:block;max-width:100%}
+
+/* TOP BAR */
+.topbar{background:#f0f0f2;padding:6px 0;display:flex;justify-content:flex-end;gap:24px;font-size:12px;padding-right:max(var(--gutter),calc((100% - var(--max-w))/2 + var(--gutter)))}
+.topbar a{text-decoration:none;color:var(--text);font-weight:600;letter-spacing:.3px;transition:color .2s}
+.topbar a:hover{color:var(--teal)}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:1000;background:var(--white);border-bottom:1px solid #e8e8e8;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:stretch;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:48px;flex-shrink:0}
+.logo-box{width:40px;height:40px;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Merriweather',serif;font-size:17px;font-weight:700;color:#fff}
+.logo-words{display:flex;flex-direction:column;line-height:1.2}
+.logo-words .l1{font-size:14px;font-weight:800;color:var(--navy);letter-spacing:.3px}
+.logo-words .l2{font-size:10px;color:var(--teal);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.nav-primary{display:flex;align-items:stretch;list-style:none}
+.nav-primary>li{position:relative;display:flex;align-items:stretch}
+.nav-primary>li>a{display:flex;align-items:center;padding:0 20px;font-size:15px;font-weight:700;color:var(--text);text-decoration:none;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+.nav-primary>li>a:hover,.nav-primary>li.active>a{color:var(--teal);border-bottom-color:var(--teal)}
+.nav-utility{margin-left:auto;display:flex;align-items:center;gap:4px;list-style:none}
+.nav-utility>li>a{display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:600;color:var(--text);text-decoration:none;transition:color .2s;height:100%}
+.nav-utility>li>a:hover{color:var(--teal)}
+.nav-search-btn{background:none;border:none;cursor:pointer;padding:8px;display:flex;align-items:center;color:var(--text);margin-left:8px}
+.nav-search-btn:hover{color:var(--teal)}
+
+/* Mega dropdown */
+.mega-drop{position:absolute;top:100%;left:-20px;background:var(--white);border-top:3px solid var(--teal);box-shadow:0 16px 48px rgba(0,0,0,.12);min-width:700px;display:none;z-index:999}
+.nav-primary>li:hover .mega-drop{display:flex}
+.mega-drop-inner{display:grid;grid-template-columns:280px 1fr 1fr;width:100%;padding:32px;gap:0}
+.mega-intro{padding-right:32px;border-right:1px solid #eee}
+.mega-intro h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.mega-intro p{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:16px}
+.mega-intro a.overview-btn{display:inline-block;background:var(--off-white);border:1px solid #ddd;border-radius:100px;padding:7px 18px;font-size:12px;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:all .2s}
+.mega-intro a.overview-btn:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.mega-col{padding:0 24px}
+.mega-col a{display:block;padding:10px 0;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;border-bottom:1px solid #f0f0f0;transition:color .2s}
+.mega-col a:last-child{border-bottom:none}
+.mega-col a:hover{color:var(--teal)}
+.mega-col a::after{content:' →';font-size:12px;opacity:.5}
+
+/* Burger */
+.burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;margin-left:auto}
+.burger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:var(--white);overflow-y:auto;z-index:998;padding:24px var(--gutter)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 0;font-size:16px;font-weight:700;color:var(--text);text-decoration:none;border-bottom:1px solid #eee}
+.mobile-menu a:hover{color:var(--teal)}
+
+/* HERO */
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden}
+.hero-slides{position:relative;height:85vh;min-height:520px;overflow:hidden}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.hero-slide.active{opacity:1}
+.hero-slide-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero-slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,25,47,.92) 0%,rgba(10,25,47,.7) 50%,rgba(10,25,47,.2) 100%)}
+.hero-slide-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;width:100%}
+.hero-slide-inner{max-width:var(--max-w);margin:0 auto;padding:0 clamp(24px,6vw,100px);width:100%}
+.hero-slide-inner .hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal-light);margin-bottom:18px}
+.hero-slide-inner h1{font-family:'Merriweather',serif;font-size:clamp(32px,5vw,64px);font-weight:700;color:#fff;line-height:1.12;margin-bottom:20px;max-width:600px}
+.hero-slide-inner p{font-size:clamp(14px,1.4vw,17px);color:rgba(255,255,255,.8);line-height:1.7;margin-bottom:32px;max-width:480px;font-weight:300}
+.hero-slide-inner .hero-btn{display:inline-block;background:var(--white);color:var(--navy);padding:14px 32px;border-radius:100px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:.8px;text-transform:uppercase;transition:all .25s}
+.hero-slide-inner .hero-btn:hover{background:var(--teal);color:#fff}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal-light);margin-bottom:18px}
+.hero-tabs{background:rgba(10,25,47,.88);backdrop-filter:blur(8px)}
+.hero-tabs-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:repeat(4,1fr)}
+.hero-tab{padding:22px 16px;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s}
+.hero-tab.active,.hero-tab:hover{border-bottom-color:var(--teal)}
+.hero-tab h4{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px}
+.hero-tab p{font-size:11px;color:rgba(255,255,255,.5);line-height:1.4}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero-slide.active .hero-slide-inner .hero-eyebrow{animation:fadeUp .7s .1s both}
+.hero-slide.active .hero-slide-inner h1{animation:fadeUp .7s .25s both}
+.hero-slide.active .hero-slide-inner p{animation:fadeUp .7s .4s both}
+.hero-slide.active .hero-slide-inner .hero-btn{animation:fadeUp .7s .55s both}
+
+/* STATS ROW */
+.stats-row{background:var(--navy)}
+.stats-inner{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-box{padding:40px 32px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.stat-box:last-child{border-right:none}
+.stat-num{font-family:'Merriweather',serif;font-size:42px;font-weight:700;color:var(--teal-light);line-height:1}
+.stat-label{font-size:11px;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:2px;margin-top:8px;font-weight:600}
+
+/* EXPLORE SERVICES */
+.services-strip{padding:80px 0;background:var(--white)}
+.sec-title{font-family:'Merriweather',serif;font-size:clamp(24px,3vw,38px);font-weight:700;color:var(--navy);margin-bottom:40px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.svc-card{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer}
+.svc-card img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.svc-card:hover img{transform:scale(1.07)}
+.svc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,47,.9) 0%,rgba(10,25,47,.15) 65%)}
+.svc-card-body{position:absolute;bottom:0;left:0;right:0;padding:28px 24px}
+.svc-card-body h3{font-family:'Merriweather',serif;font-size:17px;color:#fff;margin-bottom:8px;font-weight:700}
+.svc-underline{width:28px;height:2px;background:var(--teal);margin-bottom:8px}
+.svc-card-body p{font-size:12px;color:rgba(255,255,255,.65);line-height:1.5}
+.svc-more{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:800;text-decoration:none;letter-spacing:.5px;opacity:0;transition:opacity .2s;text-transform:uppercase}
+.svc-card:hover .svc-more{opacity:1}
+
+/* BLOB ABOUT */
+.blob-section{position:relative;padding:100px 0;overflow:hidden;background:var(--off-white)}
+.blob-bg-l{position:absolute;top:-150px;left:-220px;width:750px;height:750px;border-radius:50%;background:var(--gray-light);z-index:0}
+.blob-bg-r{position:absolute;bottom:-180px;right:-120px;width:520px;height:520px;border-radius:50%;background:#dff0ec;z-index:0}
+.blob-inner{position:relative;z-index:1;max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.blob-kicker{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+.blob-inner h2{font-family:'Merriweather',serif;font-size:clamp(24px,3vw,38px);font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:20px}
+.blob-inner p{font-size:15px;color:#555;line-height:1.8;margin-bottom:14px}
+.teal-btn{display:inline-block;background:var(--teal);color:#fff;padding:14px 32px;border-radius:100px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:.5px;text-transform:uppercase;margin-top:12px;transition:all .25s;border:2px solid var(--teal)}
+.teal-btn:hover{background:var(--teal-light);border-color:var(--teal-light)}
+.blob-img-wrap{position:relative}
+.blob-shape{border-radius:42% 58% 55% 45%/45% 42% 58% 55%;overflow:hidden;aspect-ratio:1/1.1}
+.blob-shape img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.blob-badge{position:absolute;bottom:-16px;right:-16px;background:var(--teal);color:#fff;padding:22px 26px;border-radius:12px;text-align:center;box-shadow:0 10px 36px rgba(26,127,110,.4)}
+.blob-badge .big{font-family:'Merriweather',serif;font-size:38px;font-weight:700;line-height:1}
+.blob-badge .sm{font-size:11px;font-weight:700;opacity:.85;letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* FEATURED CONTENT */
+.featured{padding:80px 0;background:var(--white);position:relative;overflow:hidden}
+.featured::before{content:'';position:absolute;top:60px;left:-100px;width:380px;height:380px;background:var(--gray-light);border-radius:50%;z-index:0;pointer-events:none}
+.featured::after{content:'';position:absolute;bottom:40px;right:-80px;width:280px;height:280px;background:#dff0ec;border-radius:50%;z-index:0;pointer-events:none}
+.featured-inner{position:relative;z-index:1;max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter)}
+.featured-inner h2{font-family:'Merriweather',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--navy);margin-bottom:36px}
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat-card{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.14)}
+.feat-card img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.feat-card:hover img{transform:scale(1.05)}
+.feat-tall{aspect-ratio:3/4}
+.feat-short{aspect-ratio:4/3}
+.feat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,47,.88) 0%,rgba(10,25,47,.15) 60%)}
+.feat-body{position:absolute;bottom:0;padding:28px 24px}
+.feat-body h3{font-family:'Merriweather',serif;font-size:clamp(15px,1.5vw,20px);font-weight:700;color:#fff;line-height:1.3;margin-bottom:10px}
+.feat-line{width:28px;height:2px;background:var(--teal)}
+.feat-right{display:flex;flex-direction:column;gap:16px}
+
+/* PEOPLE */
+.people-section{padding:80px 0;background:var(--off-white);position:relative;overflow:hidden}
+.people-blob-deco{position:absolute;top:-80px;right:-120px;width:500px;height:500px;background:var(--gray-light);border-radius:50%;z-index:0;pointer-events:none}
+.people-inner{position:relative;z-index:1;max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter)}
+.people-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.people-hdr h2{font-family:'Merriweather',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--navy)}
+.people-hdr p{font-size:14px;color:var(--gray);line-height:1.6;max-width:380px;margin-top:8px}
+.people-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.person-card{border-radius:12px;overflow:hidden;background:var(--white);box-shadow:0 4px 20px rgba(0,0,0,.06);transition:all .3s;cursor:pointer}
+.person-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,.12)}
+.person-img{position:relative;aspect-ratio:3/3.5;overflow:hidden}
+.person-img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .4s}
+.person-card:hover .person-img img{transform:scale(1.04)}
+.person-hover-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,127,110,.75) 0%,transparent 55%);opacity:0;transition:opacity .3s}
+.person-card:hover .person-hover-overlay{opacity:1}
+.person-find{position:absolute;bottom:14px;left:14px;color:#fff;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.person-card:hover .person-find{opacity:1}
+.person-info{padding:20px 20px 24px;border-top:3px solid var(--teal)}
+.person-info h3{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:3px}
+.person-info .role{font-size:12px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+
+/* UPDATES */
+.updates{padding:80px 0;background:var(--white)}
+.updates-inner{max-width:var(--max-w);margin:0 auto;padding:0 var(--gutter)}
+.updates-inner h2{font-family:'Merriweather',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--navy);margin-bottom:0}
+.update-tabs{display:flex;border-bottom:1px solid #ddd;margin:24px 0 36px}
+.utab{padding:12px 24px;font-size:14px;font-weight:700;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all .2s}
+.utab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.updates-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px}
+.update-main img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:18px}
+.update-main h3{font-family:'Merriweather',serif;font-size:clamp(18px,2vw,24px);font-weight:700;color:var(--navy);line-height:1.35}
+.update-side{display:flex;flex-direction:column;gap:16px}
+.ucard{background:var(--teal-pale);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .3s}
+.ucard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.1)}
+.ucard-img{aspect-ratio:16/9;overflow:hidden}
+.ucard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ucard:hover .ucard-img img{transform:scale(1.05)}
+.ucard-body{padding:14px 16px}
+.ucard-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.ucard-tag::before{content:'';display:block;width:14px;height:2px;background:var(--teal)}
+.ucard-body h4{font-size:14px;font-weight:700;color:var(--navy);line-height:1.4}
+.ucard-more{font-size:12px;color:var(--teal);font-weight:700;margin-top:8px;display:inline-block}
+
+/* STAY INFORMED */
+.stay-informed{padding:0;background:var(--white);overflow:hidden;position:relative}
+.si-outer{position:relative;margin:80px auto;max-width:1100px;padding:0 var(--gutter)}
+.si-shape{background:var(--teal);border-radius:48% 52% 44% 56% / 52% 44% 56% 48%;padding:90px 60px;text-align:center;position:relative;overflow:hidden}
+.si-shape::before{content:'';position:absolute;top:-40px;right:-60px;width:300px;height:300px;border-radius:50%;background:var(--teal-light);opacity:.45;z-index:0}
+.si-shape::after{content:'';position:absolute;bottom:-60px;left:-40px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06);z-index:0}
+.si-content{position:relative;z-index:1}
+.si-content h2{font-family:'Merriweather',serif;font-size:clamp(22px,3vw,36px);font-weight:700;color:#fff;margin-bottom:14px}
+.si-content p{font-size:15px;color:rgba(255,255,255,.85);line-height:1.7;max-width:520px;margin:0 auto 28px;font-weight:300}
+.si-btn{display:inline-block;background:#fff;color:var(--navy);padding:14px 36px;border-radius:100px;font-size:13px;font-weight:800;text-decoration:none;letter-spacing:.8px;text-transform:uppercase;border:2px solid #fff;transition:all .25s}
+.si-btn:hover{background:transparent;color:#fff}
+
+/* CONTACT */
+.contact-sect{padding:80px 0;background:var(--off-white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-kicker{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.contact-grid h2{font-family:'Merriweather',serif;font-size:clamp(22px,2.8vw,36px);font-weight:700;color:var(--navy);line-height:1.25;margin-bottom:18px}
+.contact-grid>div>p{font-size:15px;color:#555;line-height:1.8;margin-bottom:32px}
+.contact-detail{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.cdi{width:46px;height:46px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.cdt h4{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--teal);font-weight:700;margin-bottom:3px}
+.cdt p{font-size:15px;font-weight:700;color:var(--navy)}
+.contact-form-box{background:var(--white);padding:40px;border-radius:14px;box-shadow:0 8px 48px rgba(0,0,0,.08)}
+.contact-form-box h3{font-family:'Merriweather',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:24px}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fgroup{margin-bottom:14px}
+.fgroup label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--navy);font-weight:700;margin-bottom:7px}
+.fgroup input,.fgroup select,.fgroup textarea{width:100%;padding:11px 14px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:'Nunito Sans',sans-serif;outline:none;color:var(--navy);transition:border .2s}
+.fgroup input:focus,.fgroup select:focus,.fgroup textarea:focus{border-color:var(--teal)}
+.fgroup textarea{height:96px;resize:vertical}
+.submit-btn{width:100%;background:var(--teal);color:#fff;border:none;padding:15px;border-radius:100px;font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:background .25s;font-family:'Nunito Sans',sans-serif;margin-top:6px}
+.submit-btn:hover{background:var(--teal-light)}
+
+/* FOOTER */
+footer{background:var(--dark)}
+.footer-main{padding:68px clamp(20px,5vw,80px) 44px;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:260px 1fr 1fr 200px;gap:48px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.8;margin-top:14px;font-weight:300}
+.foot-tagline{font-size:13px;color:rgba(255,255,255,.3);margin-top:24px;font-style:italic}
+.social-row{display:flex;gap:10px;margin-top:18px}
+.social-ico{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;font-size:12px;font-weight:700;transition:all .2s}
+.social-ico:hover{border-color:var(--teal);color:var(--teal-light)}
+.foot-col h4{font-size:11px;text-transform:uppercase;letter-spacing:3px;color:rgba(255,255,255,.38);margin-bottom:18px;font-weight:700}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:10px}
+.foot-col a{text-decoration:none;font-size:14px;color:rgba(255,255,255,.55);transition:color .2s}
+.foot-col a:hover{color:var(--teal-light)}
+.foot-ctas .teal-btn{display:block;text-align:center;margin-bottom:10px}
+.foot-ctas .outline-btn{display:block;text-align:center;background:transparent;color:rgba(255,255,255,.65);padding:13px 24px;border-radius:100px;font-size:12px;font-weight:800;text-decoration:none;letter-spacing:.5px;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);transition:all .25s}
+.foot-ctas .outline-btn:hover{border-color:var(--teal);color:#fff}
+.footer-offices{background:#111;padding:18px var(--gutter);display:flex;justify-content:center;gap:44px;flex-wrap:wrap}
+.footer-offices a{text-decoration:none;font-size:13px;font-weight:700;color:rgba(255,255,255,.45);transition:color .2s;letter-spacing:.3px}
+.footer-offices a:hover{color:var(--teal-light)}
+.footer-btm{background:#0d0d0d;padding:16px var(--gutter);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer-btm p,.footer-btm a{font-size:12px;color:rgba(255,255,255,.28);text-decoration:none}
+.footer-btm a:hover{color:rgba(255,255,255,.55)}
+.footer-btm-links{display:flex;gap:18px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .blob-inner{gap:40px}
+  .featured-grid{grid-template-columns:1fr}
+  .feat-right{flex-direction:row;gap:14px}
+  .feat-right .feat-card{flex:1;min-width:220px}
+  .feat-tall{aspect-ratio:4/3}
+  .people-grid{grid-template-columns:repeat(2,1fr)}
+  .updates-grid{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr 1fr;gap:32px}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav-primary,.nav-utility,.nav-search-btn,.topbar{display:none}
+  .burger{display:flex}
+  .hero-tabs-inner{grid-template-columns:repeat(2,1fr)}
+  .blob-inner{grid-template-columns:1fr}
+  .blob-img-wrap{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  .people-grid{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr;gap:24px}
+  .footer-offices{gap:18px}
+  .footer-btm{flex-direction:column;text-align:center}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .form-row2{grid-template-columns:1fr}
+  .contact-form-box{padding:24px 20px}
+  .si-shape{padding:60px 28px;border-radius:40% 60% 50% 50%/50% 50% 45% 55%}
+}
+@media(max-width:480px){
+  .hero-tabs-inner{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .feat-right{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR
+<div class="topbar">
+  <a href="#">Careers</a>
+  <a href="#">Events</a>
+  <a href="#">News</a>
+  <a href="#">About</a>
+  <a href="#contact">Contact</a>
+</div> -->
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <!-- <div class="logo-box">NJ</div> -->
+       <img src="./logo.jpeg" alt="Jay & Co." style="height:52px; width:auto;">
+      <div class="logo-words">
+        <span class="l1">Noble Juris</span>
+        <span class="l2">International Law Firm</span>
+      </div>
+    </a>
+
+    <ul class="nav-primary">
+      <li class="active">
+        <a href="#services">Expertise</a>
+        <div class="mega-drop">
+          <div class="mega-drop-inner">
+            <div class="mega-intro">
+              <h3>Expertise</h3>
+              <p>We offer world-class legal expertise across international and domestic law, tailored to your needs.</p>
+              <a href="#services" class="overview-btn">Expertise Overview</a>
+            </div>
+            <div class="mega-col">
+              <a href="#">Businesses &amp; Organisations</a>
+              <a href="#">Individuals &amp; Families</a>
+              <a href="#">International Business</a>
+              <a href="#">International Personal Matters</a>
+            </div>
+            <div class="mega-col">
+              <a href="#">Case Studies</a>
+              <a href="#">Legal Solutions</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <a href="#">Insights</a>
+        <div class="mega-drop">
+          <div class="mega-drop-inner">
+            <div class="mega-intro">
+              <h3>Insights</h3>
+              <p>The latest insights from our international legal experts.</p>
+              <a href="#" class="overview-btn">View All Insights</a>
+            </div>
+            <div class="mega-col">
+              <a href="#">Articles</a>
+              <a href="#">Guides</a>
+              <a href="#">Podcasts</a>
+              <a href="#">Videos</a>
+            </div>
+            <div class="mega-col">
+              <a href="#">Webinar Recordings</a>
+              <a href="#">Legal Updates</a>
+              <a href="#">Sign Up for Updates</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li>
+        <a href="#team">People</a>
+        <div class="mega-drop">
+          <div class="mega-drop-inner">
+            <div class="mega-intro">
+              <h3>People</h3>
+              <p>Expert lawyers with deep knowledge of international law and the sectors they serve.</p>
+              <a href="#team" class="overview-btn">View All People</a>
+            </div>
+            <div class="mega-col">
+              <a href="#">Partners</a>
+              <a href="#">Senior Counsel</a>
+              <a href="#">Associates</a>
+            </div>
+            <div class="mega-col">
+              <a href="#">Careers at Noble Juris</a>
+              <a href="#">Business Services</a>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <ul class="nav-utility">
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">News</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-search-btn" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="burger" id="burgerBtn">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Expertise</a>
+  <a href="#">Insights</a>
+  <a href="#team">People</a>
+  <a href="#">Careers</a>
+  <a href="#">Events</a>
+  <a href="#">News</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active" id="slide-0">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1800&q=80')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <div class="hero-slide-inner">
+          <div class="hero-eyebrow">Mumbai · Founded 2008</div>
+          <h1>World-Class Legal Counsel Across Borders</h1>
+          <p>International arbitration, cross-border transactions and dispute resolution — delivered with precision and a global perspective from India.</p>
+          <a href="#contact" class="hero-btn">Speak With Our Team</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" id="slide-1">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1800&q=80')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <div class="hero-slide-inner">
+          <div class="hero-eyebrow">International Business Law</div>
+          <h1>Navigating Complex Cross-Border Transactions</h1>
+          <p>Trusted by multinationals and startups alike to deliver seamless cross-border M&A counsel across 30+ jurisdictions.</p>
+          <a href="#services" class="hero-btn">Explore Our Expertise</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" id="slide-2">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1800&q=80')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <div class="hero-slide-inner">
+          <div class="hero-eyebrow">Dispute Resolution</div>
+          <h1>Resolving International Disputes with Strategic Precision</h1>
+          <p>Expert representation in international arbitration and commercial dispute resolution across multiple legal systems.</p>
+          <a href="#services" class="hero-btn">Our Practice Areas</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide" id="slide-3">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1800&q=80')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <div class="hero-slide-inner">
+          <div class="hero-eyebrow">Regulatory Compliance</div>
+          <h1>Keeping You Compliant Across Every Jurisdiction</h1>
+          <p>From regulatory frameworks to corporate governance — Noble Juris ensures your business operates lawfully worldwide.</p>
+          <a href="#contact" class="hero-btn">Get Legal Advice</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-tabs">
+    <div class="hero-tabs-inner">
+      <div class="hero-tab active" data-slide="0"><h4>International Arbitration</h4><p>Cross-border dispute resolution</p></div>
+      <div class="hero-tab" data-slide="1"><h4>Cross-Border Transactions</h4><p>M&amp;A and commercial advisory</p></div>
+      <div class="hero-tab" data-slide="2"><h4>Dispute Resolution</h4><p>30+ jurisdictions covered</p></div>
+      <div class="hero-tab" data-slide="3"><h4>Regulatory Compliance</h4><p>Multi-jurisdictional frameworks</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stats-inner">
+    <div class="stat-box reveal"><div class="stat-num">15+</div><div class="stat-label">Years of Excellence</div></div>
+    <div class="stat-box reveal"><div class="stat-num">200+</div><div class="stat-label">Cases Resolved</div></div>
+    <div class="stat-box reveal"><div class="stat-num">30+</div><div class="stat-label">Jurisdictions</div></div>
+    <div class="stat-box reveal"><div class="stat-num">100%</div><div class="stat-label">Client Commitment</div></div>
+  </div>
+</div>
+
+<!-- EXPLORE SERVICES -->
+<section class="services-strip" id="services">
+  <div class="container">
+    <h2 class="sec-title reveal">Explore Our Services</h2>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=85" alt="International Arbitration"/>
+        <div class="svc-overlay"></div>
+        <a href="#" class="svc-more">LEARN MORE →</a>
+        <div class="svc-card-body"><h3>International Arbitration</h3><div class="svc-underline"></div><p>Expert representation in cross-border disputes across leading arbitral institutions.</p></div>
+      </div>
+      <div class="svc-card reveal">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=85" alt="Corporate Governance"/>
+        <div class="svc-overlay"></div>
+        <a href="#" class="svc-more">LEARN MORE →</a>
+        <div class="svc-card-body"><h3>Corporate Governance</h3><div class="svc-underline"></div><p>Board advisory, corporate structuring, and governance for global enterprises.</p></div>
+      </div>
+      <div class="svc-card reveal">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=85" alt="Cross Border"/>
+        <div class="svc-overlay"></div>
+        <a href="#" class="svc-more">LEARN MORE →</a>
+        <div class="svc-card-body"><h3>Cross-Border Transactions</h3><div class="svc-underline"></div><p>Seamless advisory on M&A, joint ventures and complex commercial transactions.</p></div>
+      </div>
+      <div class="svc-card reveal">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=85" alt="Dispute Resolution"/>
+        <div class="svc-overlay"></div>
+        <a href="#" class="svc-more">LEARN MORE →</a>
+        <div class="svc-card-body"><h3>Dispute Resolution</h3><div class="svc-underline"></div><p>Strategic litigation, mediation and negotiation across multiple legal systems.</p></div>
+      </div>
+      <div class="svc-card reveal">
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=700&q=85" alt="Regulatory Compliance"/>
+        <div class="svc-overlay"></div>
+        <a href="#" class="svc-more">LEARN MORE →</a>
+        <div class="svc-card-body"><h3>Regulatory Compliance</h3><div class="svc-underline"></div><p>Multi-jurisdictional regulatory frameworks and compliance advisory.</p></div>
+      </div>
+      <div class="svc-card reveal">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&q=85" alt="Technology Law"/>
+        <div class="svc-overlay"></div>
+        <a href="#" class="svc-more">LEARN MORE →</a>
+        <div class="svc-card-body"><h3>Technology &amp; IP Law</h3><div class="svc-underline"></div><p>Digital commerce, data privacy, intellectual property and technology contracts.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT BLOB -->
+<section class="blob-section">
+  <div class="blob-bg-l"></div>
+  <div class="blob-bg-r"></div>
+  <div class="blob-inner">
+    <div class="reveal">
+      <div class="blob-kicker">About Noble Juris</div>
+      <h2>Integrity, Precision &amp; a Global Perspective</h2>
+      <p>At Noble Juris International, we are committed to delivering world-class legal services with integrity, precision, and a truly global perspective. Our team specialises in navigating the complexities of international law.</p>
+      <p>Our deep understanding of both domestic and international legal frameworks allows us to advise clients on international arbitration, cross-border transactions, corporate governance, dispute resolution and regulatory compliance.</p>
+      <a href="#contact" class="teal-btn">Get in Touch</a>
+    </div>
+    <div class="blob-img-wrap reveal">
+      <div class="blob-shape">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=85" alt="Noble Juris Legal Professional India"/>
+      </div>
+      <div class="blob-badge">
+        <div class="big">2008</div>
+        <div class="sm">Est. Mumbai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CONTENT -->
+<section class="featured">
+  <div class="featured-inner">
+    <h2 class="reveal">Featured Insights</h2>
+    <div class="featured-grid">
+      <div class="feat-card feat-tall reveal">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=85" alt="India Arbitration"/>
+        <div class="feat-overlay"></div>
+        <div class="feat-body"><h3>India's Expanding Role in International Arbitration</h3><div class="feat-line"></div></div>
+      </div>
+      <div class="feat-right">
+        <div class="feat-card feat-short reveal">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=85" alt="FDI"/>
+          <div class="feat-overlay"></div>
+          <div class="feat-body"><h3>Navigating New FDI Regulations in 2025</h3><div class="feat-line"></div></div>
+        </div>
+        <div class="feat-card feat-short reveal">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=700&q=85" alt="M&A"/>
+          <div class="feat-overlay"></div>
+          <div class="feat-body"><h3>Cross-Border M&amp;A: Key Legal Considerations</h3><div class="feat-line"></div></div>
+        </div>
+        <div class="feat-card feat-short reveal">
+          <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=700&q=85" alt="Digital Trade"/>
+          <div class="feat-overlay"></div>
+          <div class="feat-body"><h3>The Future of Digital Trade Compliance in Asia</h3><div class="feat-line"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE -->
+<section class="people-section" id="team">
+  <div class="people-blob-deco"></div>
+  <div class="people-inner">
+    <div class="people-hdr reveal">
+      <div>
+        <h2>Our People</h2>
+        <p>Our legal services are delivered by expert lawyers with deep knowledge of the sectors and services in which they operate.</p>
+      </div>
+      <a href="#" class="teal-btn">VIEW ALL PEOPLE</a>
+    </div>
+    <div class="people-grid">
+      <div class="person-card reveal">
+        <div class="person-img">
+          <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=600&q=85" alt="Priya Sharma"/>
+          <div class="person-hover-overlay"></div>
+          <span class="person-find">FIND OUT MORE →</span>
+        </div>
+        <div class="person-info"><h3>Priya Sharma</h3><div class="role">Founding Partner</div></div>
+      </div>
+      <div class="person-card reveal">
+        <div class="person-img">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=85" alt="Arjun Mehta"/>
+          <div class="person-hover-overlay"></div>
+          <span class="person-find">FIND OUT MORE →</span>
+        </div>
+        <div class="person-info"><h3>Arjun Mehta</h3><div class="role">Senior Partner</div></div>
+      </div>
+      <div class="person-card reveal">
+        <div class="person-img">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=85" alt="Kavita Nair"/>
+          <div class="person-hover-overlay"></div>
+          <span class="person-find">FIND OUT MORE →</span>
+        </div>
+        <div class="person-info"><h3>Kavita Nair</h3><div class="role">Head of International Affairs</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="#" class="teal-btn reveal">VIEW ALL PEOPLE</a>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST UPDATES -->
+<section class="updates">
+  <div class="updates-inner">
+    <h2 class="reveal">Latest Updates</h2>
+    <div class="update-tabs">
+      <div class="utab active">Insights</div>
+      <div class="utab">Events</div>
+      <div class="utab">News</div>
+    </div>
+    <div class="updates-grid">
+      <div class="update-main reveal">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900&q=85" alt="Legal Update"/>
+        <div class="update-main-body">
+          <h3>India-UAE Cross-Border Legal Framework: What Businesses Need to Know in 2025</h3>
+        </div>
+      </div>
+      <div class="update-side">
+        <div class="ucard reveal">
+          <div class="ucard-img"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=85" alt="Webinar"/></div>
+          <div class="ucard-body">
+            <div class="ucard-tag">Webinar</div>
+            <h4>International Arbitration: Key Trends for South Asian Businesses</h4>
+            <span class="ucard-more">MORE INFO →</span>
+          </div>
+        </div>
+        <div class="ucard reveal">
+          <div class="ucard-img"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&q=85" alt="Seminar"/></div>
+          <div class="ucard-body">
+            <div class="ucard-tag">Seminar</div>
+            <h4>Digital Trade Law &amp; Data Privacy in a Post-DPDPA World</h4>
+            <span class="ucard-more">MORE INFO →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAY INFORMED -->
+<section class="stay-informed">
+  <div class="si-outer">
+    <div class="si-shape">
+      <div class="si-content reveal">
+        <h2>Stay Informed</h2>
+        <p>We believe the law is an enabling tool — and that is why our legal experts are committed to sharing their knowledge. Sign up to hear from us about events, webinars, and legal updates.</p>
+        <a href="#" class="si-btn">SIGN UP NOW</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sect" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-kicker">Get in Touch</div>
+        <h2>Looking for Legal Advice?</h2>
+        <p>Search our team of legal experts and find the right person to discuss your needs. Noble Juris is your trusted partner in international law.</p>
+        <div class="contact-detail">
+          <div class="cdi">📞</div>
+          <div class="cdt"><h4>Phone</h4><p>+91 93224 73113</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cdi">📍</div>
+          <div class="cdt"><h4>Headquarters</h4><p>Mumbai, Maharashtra, India</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="cdi">🏛️</div>
+          <div class="cdt"><h4>Practice</h4><p>International · Founded 2008</p></div>
+        </div>
+      </div>
+      <div class="contact-form-box reveal">
+        <h3>Send an Enquiry</h3>
+        <div class="form-row2">
+          <div class="fgroup"><label>First Name</label><input type="text" placeholder="Rahul"/></div>
+          <div class="fgroup"><label>Last Name</label><input type="text" placeholder="Verma"/></div>
+        </div>
+        <div class="fgroup"><label>Email Address</label><input type="email" placeholder="rahul@company.com"/></div>
+        <div class="fgroup">
+          <label>Area of Interest</label>
+          <select>
+            <option>International Arbitration</option>
+            <option>Cross-Border Transactions</option>
+            <option>Corporate Governance</option>
+            <option>Dispute Resolution</option>
+            <option>Regulatory Compliance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Your Message</label><textarea placeholder="Tell us about your legal matter..."></textarea></div>
+        <button class="submit-btn">SUBMIT ENQUIRY</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+        <div class="logo-box">NJ</div>
+        <div class="logo-words">
+          <span class="l1" style="color:#fff">Noble Juris</span>
+          <span class="l2">International Law</span>
+        </div>
+      </div>
+      <p>Your world, our legal insight. Delivering world-class legal services with integrity and a global perspective since 2008.</p>
+      <div class="foot-tagline">© Noble Juris International 2025</div>
+      <div class="social-row">
+        <a href="#" class="social-ico">in</a>
+        <a href="#" class="social-ico">𝕏</a>
+        <a href="#" class="social-ico">▶</a>
+        <a href="#" class="social-ico">◎</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Key Links</h4>
+      <ul>
+        <li><a href="#">Accessibility</a></li>
+        <li><a href="#">Anti-bribery Statement</a></li>
+        <li><a href="#">Privacy Statement</a></li>
+        <li><a href="#">Cookie Information</a></li>
+        <li><a href="#">Modern Slavery Statement</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Sitemap</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Useful Links</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#services">Expertise</a></li>
+        <li><a href="#">Our Insights</a></li>
+        <li><a href="#team">People</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="foot-ctas">
+      <h4 class="foot-col" style="display:block">Quick Actions</h4>
+      <a href="tel:+919322473113" class="teal-btn" style="display:block;text-align:center;margin-bottom:10px;font-size:12px;letter-spacing:.5px">CALL US NOW</a>
+      <a href="#contact" class="outline-btn">GET IN TOUCH</a>
+    </div>
+  </div>
+  <div class="footer-offices">
+    <a href="#">Mumbai</a>
+    <a href="#">Delhi</a>
+    <a href="#">Bengaluru</a>
+    <a href="#">London</a>
+    <a href="#">Singapore</a>
+    <a href="#">Dubai</a>
+  </div>
+  <div class="footer-btm">
+    <p>© 2025 Noble Juris International Law Firm. All rights reserved.</p>
+    <div class="footer-btm-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Burger
+const burger=document.getElementById('burgerBtn');
+const mMenu=document.getElementById('mobileMenu');
+let mOpen=false;
+burger.addEventListener('click',()=>{
+  mOpen=!mOpen;
+  mMenu.classList.toggle('open',mOpen);
+  const s=burger.querySelectorAll('span');
+  if(mOpen){s[0].style.transform='rotate(45deg) translate(5px,5px)';s[1].style.opacity='0';s[2].style.transform='rotate(-45deg) translate(5px,-5px)'}
+  else{s[0].style.transform='';s[1].style.opacity='';s[2].style.transform=''}
+});
+mMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mOpen=false;mMenu.classList.remove('open');burger.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity=''})}));
+
+// Hero slideshow
+const slides=document.querySelectorAll('.hero-slide');
+const tabs=document.querySelectorAll('.hero-tab');
+let cur=0,timer;
+function goTo(n){
+  slides[cur].classList.remove('active');tabs[cur].classList.remove('active');
+  cur=n;slides[cur].classList.add('active');tabs[cur].classList.add('active');
+}
+function startAuto(){timer=setInterval(()=>goTo((cur+1)%slides.length),5500)}
+tabs.forEach((t,i)=>t.addEventListener('click',()=>{clearInterval(timer);goTo(i);startAuto()}));
+startAuto();
+
+// Update tabs
+document.querySelectorAll('.utab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.utab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+}));
+
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
